@@ -53,6 +53,8 @@ Below is a list of all available utilities:
 - `getMonthRange`
 - `getMonthOptions`
 - `isHalloweenSeason`
+- `isXmasSeason`
+- `getCatIconVariant`
 
 ### 🧠 Type Guards
 

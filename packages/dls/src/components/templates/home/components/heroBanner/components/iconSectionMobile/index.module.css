@@ -1,4 +1,5 @@
 .wrapper {
+  --icon-section-accent-secondary: var(--color-primary);
   display: none;
   width: 100vw;
   align-items: center;
@@ -7,10 +8,12 @@
 
 .halloween {
   --icon-section-accent: var(--color-orange);
+  --icon-section-accent-secondary: var(--color-orange);
 }
 
-.halloween .catIcon {
-  margin-top: -23px;
+.xmas {
+  --icon-section-accent: var(--color-red);
+  --icon-section-accent-secondary: var(--color-darkgreen);
 }
 
 @media (max-width: 600px) {
@@ -47,7 +50,7 @@
 }
 
 .square {
-  border: 12px solid var(--icon-section-accent, var(--color-primary));
+  border: 12px solid var(--icon-section-accent-secondary);
   border-radius: 4px;
   height: 60px;
   opacity: 0;
