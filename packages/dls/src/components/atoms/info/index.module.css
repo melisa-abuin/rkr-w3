@@ -9,7 +9,7 @@
 
 .text {
   color: var(--text-color-primary);
-  font-size: var(--font-size-xs-sm);
+  font-size: var(--font-size-sm);
   max-width: 1000px;
   text-align: left;
   width: 100%;

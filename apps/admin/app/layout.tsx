@@ -3,7 +3,7 @@ import Navbar from '@/components/molecules/navbar'
 import { QueryProvider } from '@rkr/dls/hooks/useQuery'
 import { ToastProvider } from '@rkr/dls/hooks/useToast'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { routes } from '../constants'
 import '../theme/dark.css'
@@ -22,6 +22,12 @@ const inter = Inter({
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
 })
 
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  weight: ['200', '300', '400', '500', '600', '700', '800'],
+})
+
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -32,7 +38,7 @@ export default async function RootLayout({
 
   return (
     <html dir="ltr" lang="en">
-      <body className={inter.variable}>
+      <body className={`${inter.variable} ${manrope.variable}`}>
         <QueryProvider>
           <ToastProvider>
             {isLoggedIn && <Navbar routes={routes} withAnnouncement={false} />}

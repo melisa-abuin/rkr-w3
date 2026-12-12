@@ -13,7 +13,7 @@
 
 .errorText {
   color: var(--text-color-primary);
-  font-size: var(--font-size-xs-sm);
+  font-size: var(--font-size-sm);
   text-align: center;
 }
 
@@ -41,7 +41,7 @@
   color: var(--text-color-secondary);
   display: flex;
   flex-direction: row;
-  font-size: var(--font-size-xs-sm);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semi-bold);
   gap: 15px;
 }

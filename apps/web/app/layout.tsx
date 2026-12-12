@@ -3,7 +3,7 @@ import Navbar from '@rkr/dls/components/molecules/navbar'
 import { QueryProvider } from '@rkr/dls/hooks/useQuery'
 import { ToastProvider } from '@rkr/dls/hooks/useToast'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { headers } from 'next/headers'
 import { routes } from '../constants'
 import { getAnnouncement } from '../lib/announcement'
@@ -17,6 +17,12 @@ const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+})
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  weight: ['200', '300', '400', '500', '600', '700', '800'],
 })
 
 const description =
@@ -90,7 +96,7 @@ export default async function RootLayout({
 
   return (
     <html dir="ltr" lang="en">
-      <body className={inter.variable}>
+      <body className={`${inter.variable} ${manrope.variable}`}>
         <QueryProvider>
           <ToastProvider>
             <Navbar announcement={announcement} routes={routes} />

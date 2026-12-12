@@ -3,7 +3,7 @@
   flex: 1;
   flex-direction: column;
   color: var(--text-color-brand-secondary);
-  font-size: var(--font-size-xs-sm);
+  font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semi-bold);
 }
 
