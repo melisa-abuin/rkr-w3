@@ -15,7 +15,7 @@ import sys
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB_APP   = os.path.join(REPO_ROOT, "apps", "web")
 ADMIN_APP = os.path.join(REPO_ROOT, "apps", "admin")
-DLS_SRC   = os.path.join(REPO_ROOT, "packages", "dls", "src")
+DLS_SRC   = os.path.join(REPO_ROOT, "packages", "gauss", "src")
 
 # Absolute paths of all source directories to scan across workspaces
 SEARCH_DIRS = [

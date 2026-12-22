@@ -1,8 +1,8 @@
 import AnnouncementForm from '@/app/components/announcementForm'
 import { requireUser } from '@/lib/auth'
 import { getAnnouncement } from '@/lib/announcement'
-import PageContainer from '@rkr/dls/components/atoms/pageContainer'
-import PageHeader from '@rkr/dls/components/atoms/pageHeader'
+import PageContainer from '@rkr/gauss/components/atoms/pageContainer'
+import PageHeader from '@rkr/gauss/components/atoms/pageHeader'
 
 export default async function AdminPage() {
   const user = await requireUser()

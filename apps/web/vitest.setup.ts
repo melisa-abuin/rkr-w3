@@ -1,4 +1,4 @@
-import { server } from '@rkr/dls/mocks/server'
+import { server } from '@rkr/gauss/mocks/server'
 import '@testing-library/jest-dom'
 
 beforeAll(() => server.listen({ onUnhandledRequest: 'warn' }))

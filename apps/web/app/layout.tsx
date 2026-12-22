@@ -1,14 +1,15 @@
-import Footer from '@rkr/dls/components/organisms/footer'
-import Navbar from '@rkr/dls/components/molecules/navbar'
-import { QueryProvider } from '@rkr/dls/hooks/useQuery'
-import { ToastProvider } from '@rkr/dls/hooks/useToast'
+import Footer from '@rkr/gauss/components/organisms/footer'
+import Navbar from '@rkr/gauss/components/molecules/navbar'
+import { QueryProvider } from '@rkr/gauss/hooks/useQuery'
+import { ToastProvider } from '@rkr/gauss/hooks/useToast'
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Inter, Manrope } from 'next/font/google'
 import { headers } from 'next/headers'
 import { routes } from '../constants'
 import { getAnnouncement } from '../lib/announcement'
 import { getClientIp } from '../lib/getClientIp'
 import { postPageView } from '../lib/pageView'
+import GaussNextProvider from './components/gaussProvider'
 import '../theme/dark.css'
 import '../theme/light.css'
 import './globals.css'
@@ -17,6 +18,12 @@ const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+})
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  weight: ['200', '300', '400', '500', '600', '700', '800'],
 })
 
 const description =
@@ -90,14 +97,16 @@ export default async function RootLayout({
 
   return (
     <html dir="ltr" lang="en">
-      <body className={inter.variable}>
-        <QueryProvider>
-          <ToastProvider>
-            <Navbar announcement={announcement} routes={routes} />
-            {children}
-            <Footer />
-          </ToastProvider>
-        </QueryProvider>
+      <body className={`${inter.variable} ${manrope.variable}`}>
+        <GaussNextProvider>
+          <QueryProvider>
+            <ToastProvider>
+              <Navbar announcement={announcement} routes={routes} />
+              {children}
+              <Footer />
+            </ToastProvider>
+          </QueryProvider>
+        </GaussNextProvider>
       </body>
     </html>
   )

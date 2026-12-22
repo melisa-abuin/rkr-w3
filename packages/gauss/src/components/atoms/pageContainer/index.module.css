@@ -1,0 +1,42 @@
+.outerContainer {
+  align-items: center;
+  background-color: var(--background-primary);
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.backgroundTransparent {
+  background-color: transparent;
+}
+
+.innerContainer {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  max-width: 1000px;
+  width: 100%;
+}
+
+.title {
+  color: var(--text-color-primary);
+  font-size: var(--font-size-md-lg);
+  text-transform: capitalize;
+  width: 100%;
+}
+
+.subtitle {
+  color: var(--text-color-secondary);
+  font-size: var(--font-size-sm);
+  margin: 0;
+  width: 100%;
+}
+
+.titleCenter {
+  text-align: center;
+}
+
+.titleLeft {
+  text-align: left;
+}

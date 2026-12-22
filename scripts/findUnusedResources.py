@@ -6,7 +6,7 @@ import argparse
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 WEB_APP   = os.path.join(REPO_ROOT, "apps", "web")
-DLS_SRC   = os.path.join(REPO_ROOT, "packages", "dls", "src")
+DLS_SRC   = os.path.join(REPO_ROOT, "packages", "gauss", "src")
 
 def get_resources_relative_paths():
   base_path = os.path.join(WEB_APP, "public")

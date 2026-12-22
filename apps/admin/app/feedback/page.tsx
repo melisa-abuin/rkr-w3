@@ -1,8 +1,8 @@
 import { requireUser } from '@/lib/auth'
 import { getFeedbackPage } from '@/lib/feedback'
-import FeedbackTemplate from '@rkr/dls/components/templates/feedbackTemplate'
 import type { Metadata } from 'next'
 import { feedbackColumns } from '../../constants'
+import FeedbackTemplate from './components/feedbackTemplate'
 
 export const metadata: Metadata = {
   title: 'Feedback',

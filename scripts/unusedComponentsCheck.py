@@ -5,16 +5,14 @@ import re
 import sys
 
 REPO_ROOT        = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLS_SRC          = os.path.join(REPO_ROOT, "packages", "dls", "src")
-DLS_PACKAGE_JSON = os.path.join(REPO_ROOT, "packages", "dls", "package.json")
+DLS_SRC          = os.path.join(REPO_ROOT, "packages", "gauss", "src")
+DLS_PACKAGE_JSON = os.path.join(REPO_ROOT, "packages", "gauss", "package.json")
 
 def get_dls_package_name():
   with open(DLS_PACKAGE_JSON, "r") as f:
     return json.load(f)["name"]
 
 IGNORED_PATHS = {
-  "components/molecules/table/components/tableData/index.tsx",
-  "components/molecules/table/components/tableData",
   "components/molecules/downloadModal",
 }
 
@@ -25,6 +23,8 @@ def get_paths(directory):
     for name in dirs:
       if name not in black_listed_folders and not files:
         folder_path = os.path.join(root, name)
+        if not os.path.isfile(os.path.join(folder_path, "index.tsx")):
+          continue
         normalized_folder_path = folder_path.replace("\\", "/")
         relative_folder_path = os.path.relpath(normalized_folder_path, REPO_ROOT).replace("\\", "/")
         index_file_path = f"{relative_folder_path}/index.tsx"
@@ -57,17 +57,17 @@ def make_regex_for_paths(paths, package_name):
       internal_pattern = f"({static_pattern}|{dynamic_pattern})"
 
       if path.startswith("@/"):
-        # Also match package-name based imports used by apps (e.g., @rkr/dls/components/...)
+        # Also match package-name based imports used by apps (e.g., @rkr/gauss/components/...)
         pkg_path = path.replace("@/", f"{package_name}/", 1).replace(".", r"\.")
         pkg_static = r"import\s+.*\s+from\s+" + quote + pkg_path + quote
         pkg_dynamic = r"import\(" + quote + pkg_path + quote + r"\)"
         pkg_pattern = f"({pkg_static}|{pkg_dynamic})"
         regex_list.append(f"({internal_pattern}|{pkg_pattern})")
       elif path.startswith("./components/"):
-        # Nested sub-component — also match the full alias form:
-        # e.g. @/components/<parent>/components/<name>
+        # Nested sub-component — also match full alias and package imports.
         component_name = path[len("./components/"):].replace(".", r"\.")
-        alias_path = r"@/components/.+/components/" + component_name
+        prefix = r"(?:@|" + re.escape(package_name) + r")"
+        alias_path = prefix + r"/components/.+/components/" + component_name
         alias_static = r"import\s+.*\s+from\s+" + quote + alias_path + quote
         alias_dynamic = r"import\(" + quote + alias_path + quote + r"\)"
         alias_pattern = f"({alias_static}|{alias_dynamic})"

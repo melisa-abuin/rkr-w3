@@ -1,7 +1,7 @@
 'use client'
 
-import AnnouncementForm from '@rkr/dls/components/organisms/announcementForm'
-import { useToast } from '@rkr/dls/hooks/useToast'
+import AnnouncementForm from '@rkr/gauss/components/organisms/announcementForm'
+import { useToast } from '@rkr/gauss/hooks/useToast'
 import { useUpdateAnnouncement } from '../../../hooks/useUpdateAnnouncement'
 
 interface AnnouncementFormProps {

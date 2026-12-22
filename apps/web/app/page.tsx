@@ -1,6 +1,6 @@
-import Home from '@rkr/dls/components/templates/home'
-import { discordData } from '@rkr/dls/constants'
-import { DiscordData as DiscordType } from '@rkr/dls/interfaces/discord'
+import Home from '@/app/components/templates/home'
+import { discordData } from '@rkr/gauss/constants'
+import { DiscordData as DiscordType } from '@rkr/gauss/interfaces/discord'
 
 async function getDiscordData(): Promise<DiscordType> {
   try {

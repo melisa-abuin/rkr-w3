@@ -12,7 +12,7 @@
     "typecheck": "tsc"
   },
   "dependencies": {
-    "@rkr/dls": "*",
+    "@rkr/gauss": "*",
     "@tanstack/react-query": "^5.101.1",
     "js-base64": "^3.7.8",
     "js-yaml": "^5.5.0",

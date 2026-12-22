@@ -1,14 +1,14 @@
-import Error from '@rkr/dls/components/molecules/error'
-import Stats from '@rkr/dls/components/templates/stats'
+import Error from '@rkr/gauss/components/molecules/error'
+import Stats from '@/app/components/templates/stats'
 import {
   defaultScoreboardFilter,
   playerStatsApi,
   seasonsApi,
   seasonScoreboardApi,
-} from '@rkr/dls/constants'
-import { LeagueSeasonsApiResponse } from '@rkr/dls/interfaces/league'
-import { Player } from '@rkr/dls/interfaces/player'
-import { buildSearchQuery, getCurrentSeason } from '@rkr/dls/utils'
+} from '@rkr/gauss/constants'
+import { LeagueSeasonsApiResponse } from '@rkr/gauss/interfaces/league'
+import { Player } from '@rkr/gauss/interfaces/player'
+import { buildSearchQuery, getCurrentSeason } from '@rkr/gauss/utils'
 
 type SearchParams = Record<string, string | string[] | undefined>
 

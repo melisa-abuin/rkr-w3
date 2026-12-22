@@ -1,4 +1,4 @@
-import type { AnnouncementData } from '@rkr/dls/interfaces/announcement'
+import type { AnnouncementData } from '@rkr/gauss/interfaces/announcement'
 import pool from './db'
 
 export type { AnnouncementData }

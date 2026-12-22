@@ -16,7 +16,7 @@ rkr-w3/
 │   ├── web/      # Next.js statistics dashboard
 │   └── admin/    # Admin app (in development)
 ├── packages/
-│   └── dls/      # Design language system — components, hooks, utils, constants, interfaces
+│   └── gauss/    # Gauss design system and shared UI code
 └── scripts/      # CI/analysis scripts (Python)
 ```
 
