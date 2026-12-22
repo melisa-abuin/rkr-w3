@@ -16,6 +16,7 @@ import {
 import PlayersList from './components/playersList'
 import DatePlayed from './components/datePlayed'
 import DifficultyData from './components/difficulty'
+import styles from './index.module.css'
 
 export const renderRoundTimesTooltip = (
   value: RoundTimes,
@@ -40,7 +41,7 @@ export const renderSaveDeathRatio = (value: number): ReactNode => (
 )
 
 export const renderTimes = (value: number): ReactNode => (
-  <>{formatSecondsAsTime(value)}</>
+  <span className={styles.time}>{formatSecondsAsTime(value)}</span>
 )
 
 export const renderDate = (value: string): ReactNode => (

@@ -23,7 +23,7 @@ describe('BattleTag', () => {
 
     render(<BattleTag data={{ name: battletag, tag: completeBattleTag }} />)
 
-    const link = screen.getByText('Alex')
+    const link = screen.getByRole('link', { name: 'Alex' })
     expect(link).toBeInTheDocument()
     expect(link).toHaveAttribute('href', '/player/Alex%2376923')
   })

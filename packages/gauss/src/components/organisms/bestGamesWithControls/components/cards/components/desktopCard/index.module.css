@@ -51,9 +51,47 @@
   gap: 16px;
 }
 
-.info .wrapper span,
+.info .wrapper > div > span {
+  font-size: var(--font-size-sm-md);
+}
+
 .info .wrapper small {
   font-size: var(--font-size-xs-sm);
+}
+
+.flipOpen {
+  animation: flipOpen 0.45s ease-out;
+}
+
+.flipClosed {
+  animation: flipClosed 0.45s ease-out;
+}
+
+@keyframes flipOpen {
+  from {
+    transform: rotateX(-90deg);
+  }
+
+  to {
+    transform: rotateX(0);
+  }
+}
+
+@keyframes flipClosed {
+  from {
+    transform: rotateX(-90deg);
+  }
+
+  to {
+    transform: rotateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flipOpen,
+  .flipClosed {
+    animation: none;
+  }
 }
 
 .iconButton {

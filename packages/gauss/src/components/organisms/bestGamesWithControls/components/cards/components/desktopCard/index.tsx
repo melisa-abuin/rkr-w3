@@ -40,13 +40,22 @@ export default function DesktopCard({
   const matchDate = formatDateToLocale(date)
   const members = teamMembers.split(', ')
   const [showRoundTimes, setShowRoundTimes] = useState(false)
+  const [hasToggled, setHasToggled] = useState(false)
 
   return (
     <div className={styles.desktopOnly}>
       <RowCard position={position}>
         <div className={styles.detailContainer}>
           <div className={styles.row}>
-            <div className={styles.info}>
+            <div
+              className={`${styles.info} ${
+                hasToggled
+                  ? showRoundTimes
+                    ? styles.flipOpen
+                    : styles.flipClosed
+                  : ''
+              }`}
+            >
               <div className={styles.wrapper}>
                 <Tooltip body={formatSecondsAsTime(totalTime, true)}>
                   <TextWithIcon colorName="tertiary" iconName="clock">
@@ -55,8 +64,15 @@ export default function DesktopCard({
                 </Tooltip>
                 {!!roundOneTime && (
                   <button
+                    aria-expanded={showRoundTimes}
+                    aria-label={
+                      showRoundTimes ? 'Hide round times' : 'Show round times'
+                    }
                     className={styles.iconButton}
-                    onClick={() => setShowRoundTimes((prev) => !prev)}
+                    onClick={() => {
+                      setHasToggled(true)
+                      setShowRoundTimes((prev) => !prev)
+                    }}
                   >
                     <Chevron
                       fill="var(--text-color-tertiary)"
