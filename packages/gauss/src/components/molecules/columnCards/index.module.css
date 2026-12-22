@@ -43,7 +43,7 @@
 .table {
   border-collapse: separate;
   border-spacing: 0 4px;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-xs-sm);
   width: 100%;
 }
 
@@ -54,7 +54,7 @@
 .footer {
   align-items: center;
   display: flex;
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-xs-sm);
   justify-content: center;
   margin: 8px 0;
   text-align: center;

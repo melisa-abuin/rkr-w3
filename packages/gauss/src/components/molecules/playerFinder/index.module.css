@@ -25,6 +25,7 @@
   color: var(--text-color-primary);
   cursor: auto;
   display: block;
+  font-size: var(--font-size-sm);
   padding: 8px;
   width: 100%;
 }

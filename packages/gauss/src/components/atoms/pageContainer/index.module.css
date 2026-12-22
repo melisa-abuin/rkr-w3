@@ -21,6 +21,7 @@
 
 .title {
   color: var(--text-color-primary);
+  font-size: var(--font-size-md-lg);
   text-transform: capitalize;
   width: 100%;
 }

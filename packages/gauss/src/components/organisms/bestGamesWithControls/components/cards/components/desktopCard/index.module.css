@@ -51,6 +51,11 @@
   gap: 16px;
 }
 
+.info .wrapper span,
+.info .wrapper small {
+  font-size: var(--font-size-xs-sm);
+}
+
 .iconButton {
   align-items: center;
   background: none;
