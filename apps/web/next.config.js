@@ -28,7 +28,7 @@ const securityHeaders = [
 
 const nextConfig = {
   reactStrictMode: true,
-  transpilePackages: ['@rkr/dls'],
+  transpilePackages: ['@rkr/gauss'],
   async headers() {
     return [{ source: '/(.*)', headers: securityHeaders }]
   },

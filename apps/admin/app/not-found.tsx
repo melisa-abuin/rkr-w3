@@ -1,3 +1,3 @@
-import NotFound from '@rkr/dls/components/molecules/notFound'
+import NotFound from '@rkr/gauss/components/molecules/notFound'
 
 export default NotFound

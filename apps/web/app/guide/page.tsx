@@ -1,7 +1,7 @@
-import PageContainer from '@rkr/dls/components/atoms/pageContainer'
-import PageHeader from '@rkr/dls/components/atoms/pageHeader'
-import Step from '@rkr/dls/components/atoms/step'
-import { discordGuideSteps } from '@rkr/dls/constants'
+import PageContainer from '@rkr/gauss/components/atoms/pageContainer'
+import PageHeader from '@rkr/gauss/components/atoms/pageHeader'
+import Step from '@rkr/gauss/components/atoms/step'
+import { discordGuideSteps } from '@rkr/gauss/constants'
 
 export default async function GuidePage() {
   return (

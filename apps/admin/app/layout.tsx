@@ -1,11 +1,12 @@
 import Footer from '@/components/organisms/footer'
 import Navbar from '@/components/molecules/navbar'
-import { QueryProvider } from '@rkr/dls/hooks/useQuery'
-import { ToastProvider } from '@rkr/dls/hooks/useToast'
+import { QueryProvider } from '@rkr/gauss/hooks/useQuery'
+import { ToastProvider } from '@rkr/gauss/hooks/useToast'
 import type { Metadata } from 'next'
 import { Inter, Manrope } from 'next/font/google'
 import { cookies } from 'next/headers'
 import { routes } from '../constants'
+import GaussNextProvider from './components/gaussProvider'
 import '../theme/dark.css'
 import '../theme/light.css'
 import './globals.css'
@@ -39,13 +40,15 @@ export default async function RootLayout({
   return (
     <html dir="ltr" lang="en">
       <body className={`${inter.variable} ${manrope.variable}`}>
-        <QueryProvider>
-          <ToastProvider>
-            {isLoggedIn && <Navbar routes={routes} withAnnouncement={false} />}
-            {children}
-            <Footer />
-          </ToastProvider>
-        </QueryProvider>
+        <GaussNextProvider>
+          <QueryProvider>
+            <ToastProvider>
+              {isLoggedIn && <Navbar routes={routes} withAnnouncement={false} />}
+              {children}
+              <Footer />
+            </ToastProvider>
+          </QueryProvider>
+        </GaussNextProvider>
       </body>
     </html>
   )

@@ -1,13 +1,13 @@
-import Error from '@rkr/dls/components/molecules/error'
-import SeasonsTemplate from '@rkr/dls/components/templates/seasons'
-import { seasonScoreboardApi, seasonsApi } from '@rkr/dls/constants'
+import Error from '@rkr/gauss/components/molecules/error'
+import SeasonsTemplate from '@/app/components/templates/seasons'
+import { seasonScoreboardApi, seasonsApi } from '@rkr/gauss/constants'
 import {
   LeagueLeaderboardApiResponse,
   LeagueScoreboardApiResponse,
   LeagueSeason,
   LeagueSeasonData,
   LeagueSeasonsApiResponse,
-} from '@rkr/dls/interfaces/league'
+} from '@rkr/gauss/interfaces/league'
 
 interface SeasonsData {
   error: string | null

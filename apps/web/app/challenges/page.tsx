@@ -1,12 +1,12 @@
-import CardsContainer from '@rkr/dls/components/atoms/cardsContainer'
-import PageContainer from '@rkr/dls/components/atoms/pageContainer'
-import PageHeader from '@rkr/dls/components/atoms/pageHeader'
-import AwardDetail from '@rkr/dls/components/molecules/awardDetail'
-import Error from '@rkr/dls/components/molecules/error'
-import RowCard from '@rkr/dls/components/molecules/rowCard'
-import { awardsStatsApi } from '@rkr/dls/constants'
-import { Award, AwardsDataFormatted } from '@rkr/dls/interfaces/award'
-import { formatAwardsByCategory } from '@rkr/dls/utils/formatGameAwards'
+import CardsContainer from '@rkr/gauss/components/atoms/cardsContainer'
+import PageContainer from '@rkr/gauss/components/atoms/pageContainer'
+import PageHeader from '@rkr/gauss/components/atoms/pageHeader'
+import AwardDetail from '@rkr/gauss/components/molecules/awardDetail'
+import Error from '@rkr/gauss/components/molecules/error'
+import RowCard from '@rkr/gauss/components/molecules/rowCard'
+import { awardsStatsApi } from '@rkr/gauss/constants'
+import { Award, AwardsDataFormatted } from '@rkr/gauss/interfaces/award'
+import { formatAwardsByCategory } from '@rkr/gauss/utils/formatGameAwards'
 
 async function fetchData(): Promise<{
   data: AwardsDataFormatted | null

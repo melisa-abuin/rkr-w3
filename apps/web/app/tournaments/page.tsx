@@ -1,6 +1,6 @@
-import Error from '@rkr/dls/components/molecules/error'
-import Tournaments from '@rkr/dls/components/templates/tournaments'
-import { tournamentsFullApi } from '@rkr/dls/constants'
+import Error from '@rkr/gauss/components/molecules/error'
+import Tournaments from '@/app/components/templates/tournaments'
+import { tournamentsFullApi } from '@rkr/gauss/constants'
 
 async function fetchData() {
   const response = await fetch(tournamentsFullApi, {

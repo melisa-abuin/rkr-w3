@@ -2,9 +2,9 @@ import { requireUser } from '@/lib/auth'
 import { getPageViews } from '@/lib/pageView'
 import { getMonthOptions } from '@/utils/getMonthOptions'
 import { parsePageViewFilters } from '@/utils/parsePageViewFilters'
-import PageViewsTemplate from '@rkr/dls/components/templates/pageViewsTemplate'
 import type { Metadata } from 'next'
 import { pageViewColumns, pageViewPageSize } from '../../constants'
+import PageViewsTemplate from './components/pageViewsTemplate'
 
 export const metadata: Metadata = {
   title: 'Stats',

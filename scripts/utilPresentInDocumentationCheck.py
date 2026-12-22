@@ -3,7 +3,7 @@ import os
 import sys
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLS_SRC   = os.path.join(REPO_ROOT, "packages", "dls", "src")
+DLS_SRC   = os.path.join(REPO_ROOT, "packages", "gauss", "src")
 
 def scan_utils_folder():
     utils_path = os.path.join(DLS_SRC, "utils")

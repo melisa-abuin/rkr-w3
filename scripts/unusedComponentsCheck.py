@@ -5,8 +5,8 @@ import re
 import sys
 
 REPO_ROOT        = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DLS_SRC          = os.path.join(REPO_ROOT, "packages", "dls", "src")
-DLS_PACKAGE_JSON = os.path.join(REPO_ROOT, "packages", "dls", "package.json")
+DLS_SRC          = os.path.join(REPO_ROOT, "packages", "gauss", "src")
+DLS_PACKAGE_JSON = os.path.join(REPO_ROOT, "packages", "gauss", "package.json")
 
 def get_dls_package_name():
   with open(DLS_PACKAGE_JSON, "r") as f:
@@ -57,7 +57,7 @@ def make_regex_for_paths(paths, package_name):
       internal_pattern = f"({static_pattern}|{dynamic_pattern})"
 
       if path.startswith("@/"):
-        # Also match package-name based imports used by apps (e.g., @rkr/dls/components/...)
+        # Also match package-name based imports used by apps (e.g., @rkr/gauss/components/...)
         pkg_path = path.replace("@/", f"{package_name}/", 1).replace(".", r"\.")
         pkg_static = r"import\s+.*\s+from\s+" + quote + pkg_path + quote
         pkg_dynamic = r"import\(" + quote + pkg_path + quote + r"\)"
